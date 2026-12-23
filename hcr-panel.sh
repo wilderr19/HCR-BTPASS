@@ -134,7 +134,8 @@ draw_header() {
   else
     status_txt="${C_RED}DETENIDO ○${C_RESET}"
   fi
-  active_conns="$(ss -tnp 2>/dev/null | grep -c ":${LISTEN_PORT}" || echo 0)"
+  active_conns="$(ss -tnp 2>/dev/null | grep -c ":${LISTEN_PORT}" || true)"
+  active_conns="${active_conns:-0}"
   mem_rss="$(ps -C HCR -o rss= 2>/dev/null | awk '{sum+=$1} END {printf "%.1f MB", sum/1024}')"
   [[ -z "${mem_rss}" ]] && mem_rss="0.0 MB"
   if [[ "${STATS_INTERVAL}" != "0" && -n "${STATS_INTERVAL}" ]]; then
